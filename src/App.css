@@ -1,0 +1,111 @@
+body, html, #root, .App {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #e0f7fa, #fce4ec);
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* centers the content horizontally */
+  background: linear-gradient(135deg, #4fc3f7, #f06292);
+  color: white;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  position: relative; /* for absolute hamburger positioning */
+  animation: fadeIn 0.8s ease; /* optional fade-in for modern look */
+}
+
+/* Hamburger button stays on left */
+.hamburger {
+  position: absolute;
+  left: 1rem;
+  font-size: 1.5rem;
+  background: transparent;
+  border: none;
+  color: white;
+}
+
+/* Center the text */
+.header div {
+  text-align: center;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.header p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* Upload Card */
+.upload-card {
+  border-radius: 15px;
+  background: white;
+  transition: transform 0.3s;
+}
+.upload-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Preview image */
+.preview-img {
+  max-width: 200px;
+  border-radius: 15px;
+}
+
+/* Prediction card */
+.prediction-card {
+  font-size: 1.3rem;
+  font-weight: bold;
+  border-radius: 15px;
+  color: white;
+  animation: fadeIn 0.6s ease, bounce 0.6s ease;
+}
+.prediction-card.normal { background: #4caf50; }
+.prediction-card.cataract { background: #f44336; }
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  height: 100%;
+  background: #fff;
+  position: fixed;
+  top: 0;
+  left: -250px;
+  transition: 0.3s;
+  padding: 1rem;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+  z-index: 2000;
+}
+.sidebar.open { left: 0; }
+.close-btn { margin-bottom: 1rem; }
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 1rem;
+  background: #f5f5f5;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
